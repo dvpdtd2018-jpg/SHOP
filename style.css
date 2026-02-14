@@ -1,0 +1,214 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffe4ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  text-align: center;
+  color: #d63384;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+.countdown-wrapper {
+  background: #fff0f6;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+}
+
+.countdown-title {
+  font-size: 20px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.countdown {
+  display: flex;
+  justify-content: space-around;
+}
+
+.countdown div {
+  background: #ffd6e7;
+  padding: 10px;
+  border-radius: 15px;
+  width: 70px;
+}
+
+.countdown span {
+  font-size: 22px;
+  font-weight: bold;
+  display: block;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+  text-align: center;
+}
+
+.subtitle {
+  margin-bottom: 20px;
+}
+
+/* 🔐 OTP Container Fix */
+
+/* 🔐 Responsive OTP Container */
+
+.otp-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+/* Make inputs responsive */
+.otp-input {
+  width: 12vw;          /* responsive width */
+  max-width: 45px;      /* limit on larger screens */
+  height: 50px;
+  font-size: 20px;
+  text-align: center;
+  border-radius: 12px;
+  border: 2px solid #ff99cc;
+  outline: none;
+  background: #fff5fa;
+  transition: all 0.2s ease;
+}
+
+/* Focus effect */
+.otp-input:focus {
+  border-color: #ff4da6;
+  box-shadow: 0 0 8px rgba(255, 77, 166, 0.4);
+}
+
+button {
+  background: #ff99cc;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff66b2;
+}
+
+#errorMessage {
+  color: red;
+  margin-top: 10px;
+}
+
+.birthday-message {
+  display: none;
+  font-size: 40px;
+  font-weight: bold;
+  margin-top: 30px;
+  color: #ff1493;
+}
+/* 🎂 Floating Cakes */
+
+.cake {
+  position: fixed;
+  bottom: -60px;
+  font-size: 30px;
+  animation: floatUp linear forwards;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 400px) {
+  .otp-input {
+    width: 11vw;
+    height: 45px;
+    font-size: 18px;
+  }
+}
+body {
+  background: #ffe4ec;
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 30px 15px;
+  color: #d63384;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* 💌 Letter Button */
+.letter {
+  background: #ff99cc;
+  padding: 20px 40px;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 10px 20px rgba(255, 105, 180, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.letter:hover {
+  transform: scale(1.05);
+}
+
+/* 📸 Polaroid Style */
+.polaroid {
+  background: white;
+  padding: 10px 10px 25px 10px;
+  width: 200px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  position: relative;
+}
+
+.polaroid img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+/* Caption */
+.polaroid p {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+/* Slight rotation for aesthetic */
+.top {
+  transform: rotate(-6deg);
+}
+
+.bottom {
+  transform: rotate(6deg);
+}

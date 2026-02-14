@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffe4ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+/* Main Container */
+.envelope-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4vh;
+  text-align: center;
+}
+
+/* 📸 Photo Row */
+.photo-row {
+  display: flex;
+  gap: 4vh;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Polaroids */
+.polaroid {
+  background: white;
+  padding: 1vh 1vh 2vh 1vh;
+  width: 20vh;
+  box-shadow: 0 2vh 3vh rgba(0, 0, 0, 0.15);
+  border-radius: 1vh;
+  transition: transform 0.4s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  border-radius: 0.5vh;
+}
+
+.polaroid p {
+  margin: 1vh 0 0;
+  font-size: 1.5vh;
+  color: #d63384;
+}
+
+.polaroid:hover {
+  transform: scale(1.05);
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: 26vh;
+  height: 17vh;
+  background: #ff99cc;
+  border-radius: 1vh;
+  cursor: pointer;
+  box-shadow: 0 2vh 3vh rgba(255, 105, 180, 0.3);
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff66b2;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  border-radius: 1vh 1vh 0 0;
+  pointer-events: none;
+}
+
+/* Letter hidden */
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 80%;
+  background: white;
+  left: 5%;
+  top: 5%;
+  border-radius: 1vh;
+  padding: 2vh;
+  transform: translateY(2vh);
+  transition: all 0.8s ease;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* Letter content */
+.letter-content {
+  color: #d63384;
+  font-size: 1.6vh;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.signature {
+  margin-top: 2vh;
+  font-weight: bold;
+}
+
+/* OPEN STATE */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  position: fixed;
+  top: 15vh;
+  left: 10vw;
+  width: 80vw;
+  height: 65vh;
+  border-radius: 2vh;
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 3vh 5vh rgba(255, 105, 180, 0.35);
+  overflow-y: auto;
+}
+
+/* Hint */
+.hint {
+  font-size: 1.5vh;
+  color: #d63384;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+/* Image inside letter */
+.letter-gif {
+  display: block;
+  margin: 2vh auto;
+  
+  width: 100%;          /* fill available width */
+  max-width: 420px;     /* prevent huge scaling */
+  
+  height: auto;         /* keep proportions */
+  max-height: 35vh;     /* scale with screen */
+  
+  object-fit: contain;  /* never crop */
+  border-radius: 1.5vh;
+}
+.envelope.open ~ .hint {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.envelope-container.open .hint {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
